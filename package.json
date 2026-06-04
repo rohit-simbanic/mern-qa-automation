@@ -1,0 +1,46 @@
+{
+  "name": "mern-qa-automation",
+  "version": "1.0.0",
+  "description": "The intelligent, automated testing surface generator & local dashboard runner for MERN and React applications.",
+  "type": "module",
+  "main": "./src/analyzer/projectAnalyzer.js",
+  "bin": {
+    "mern-qa": "./bin/cli.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "mern",
+    "testing",
+    "react",
+    "express",
+    "automation",
+    "playwright",
+    "jest",
+    "supertest",
+    "faker",
+    "dashboard",
+    "diagnostics"
+  ],
+  "author": {
+    "name": "Rohit Mondal",
+    "email": "rohit.simbanic2023@gmail.com",
+    "url": "https://rohit-fullstack-ai.in"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "chalk": "^5.6.2",
+    "commander": "^15.0.0",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "glob": "^13.0.6",
+    "ws": "^8.21.0"
+  }
+}

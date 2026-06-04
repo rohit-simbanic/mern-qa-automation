@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MERN-QA Engine Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="main-header">
+      <div class="logo-area">
+        <span class="pulse-ring"></span>
+        <h1>MERN-QA <span class="glow-text">Engine</span></h1>
+      </div>
+      <div class="status-indicators">
+        <div class="status-pill" id="mongo-status">
+          <span class="dot"></span> MongoDB: <span class="val">Checking...</span>
+        </div>
+        <div class="status-pill" id="fe-port-status">
+          <span class="dot"></span> Port 3000 (React): <span class="val">Checking...</span>
+        </div>
+        <div class="status-pill" id="be-port-status">
+          <span class="dot"></span> Port 5000 (Express): <span class="val">Checking...</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Grid -->
+    <main class="dashboard-grid">
+      <!-- Left Sidebar: Config & Detection -->
+      <section class="sidebar-panel">
+        <div class="glass-card config-card">
+          <h2>Project Analyzer</h2>
+          <p class="description">Scan your MERN project to auto-discover API routes, components, and environment variables.</p>
+          <div class="button-group">
+            <button id="btn-analyze" class="btn btn-primary">Scan Project</button>
+            <button id="btn-surface" class="btn btn-secondary" disabled>Generate Test Surface</button>
+          </div>
+        </div>
+
+        <div class="glass-card status-card">
+          <h2>Scanned Structures</h2>
+          <div class="empty-state" id="scan-empty">
+            <p>No project scanned yet. Click "Scan Project" to begin.</p>
+          </div>
+          <div class="stats-list hidden" id="scan-results">
+            <div class="stat-item">
+              <span class="label">TypeScript Support</span>
+              <span class="value badge" id="stat-ts">No</span>
+            </div>
+            <div class="stat-item">
+              <span class="label">API Endpoints</span>
+              <span class="value" id="stat-endpoints">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="label">Middlewares</span>
+              <span class="value" id="stat-middlewares">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="label">Mongoose Schemas</span>
+              <span class="value" id="stat-schemas">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="label">React Components</span>
+              <span class="value" id="stat-components">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card env-card">
+          <h2>Diagnostics & Env Vars</h2>
+          <div id="env-empty" class="empty-state">
+            <p>No environment checks performed.</p>
+          </div>
+          <div id="env-list" class="hidden">
+            <div class="env-warning-box hidden" id="env-warn">
+              <h4>⚠️ Missing Env variables detected!</h4>
+              <ul id="missing-envs-ul"></ul>
+            </div>
+            <div class="env-success-box hidden" id="env-success">
+              <h4>✓ All environment variables satisfied.</h4>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Center Console: Runner and Logger -->
+      <section class="console-panel">
+        <div class="glass-card runner-controls">
+          <h2>Test Execution Panel</h2>
+          <div class="runner-buttons">
+            <button id="btn-run-all" class="btn btn-glow" disabled>Run All Tests</button>
+            <button id="btn-run-unit" class="btn btn-outline" disabled>Unit Tests</button>
+            <button id="btn-run-api" class="btn btn-outline" disabled>API Tests</button>
+            <button id="btn-run-e2e" class="btn btn-outline" disabled>E2E Tests</button>
+            <button id="btn-export" class="btn btn-outline" disabled>Export Report</button>
+          </div>
+        </div>
+
+        <!-- Terminal Log Viewer -->
+        <div class="glass-card terminal-card">
+          <div class="terminal-header">
+            <div class="window-buttons">
+              <span class="win-btn close"></span>
+              <span class="win-btn minimize"></span>
+              <span class="win-btn maximize"></span>
+            </div>
+            <div class="terminal-title">cli-logs :: stdout</div>
+            <button id="btn-clear-logs" class="btn-clear">Clear Logs</button>
+          </div>
+          <div class="terminal-body" id="terminal-output">
+            <div class="log-line system-line">[System] MERN-QA WebSocket Console listening for execution commands...</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,11 +1,11 @@
-# MERN-QA
+# @rohit-simbanic/mern-qa-automation
 
 > The intelligent, automated testing surface generator & local dashboard runner for MERN and React applications.
 
-[![npm version](https://img.shields.io/npm/v/mern-qa.svg?style=flat-shadow)](https://www.npmjs.com/package/mern-qa)
-[![license](https://img.shields.io/npm/l/mern-qa.svg?style=flat-shadow)](https://github.com/your-username/mern-qa/blob/main/LICENSE)
+[![npm version](https://img.shields.io/badge/github%20package-v1.0.1-blue.svg?style=flat-shadow)](https://github.com/rohit-simbanic/mern-qa-automation/packages)
+[![license](https://img.shields.io/badge/license-MIT-green.svg?style=flat-shadow)](https://github.com/rohit-simbanic/mern-qa-automation/blob/main/LICENSE)
 
-`mern-qa` is a developer-friendly CLI tool and interactive local dashboard that scans your MERN project, automatically maps frontend/backend code components, performs system preflight diagnostics, and generates complete test configurations and assertion boilerplates for Unit, Integration, E2E, Security, and Performance testing.
+`@rohit-simbanic/mern-qa-automation` is a developer-friendly CLI tool and interactive local dashboard that scans your MERN project, automatically maps frontend/backend code components, performs system preflight diagnostics, and generates complete test configurations and assertion boilerplates for Unit, Integration, E2E, Security, and Performance testing.
 
 ---
 
@@ -28,10 +28,17 @@
 
 ## Installation
 
-Add `mern-qa` as a development dependency in your root MERN workspace:
+To install this package from **GitHub Packages**, first ensure you have configured your project's `.npmrc` file to resolve the scope:
+
+```text
+# Add to your project's .npmrc:
+@rohit-simbanic:registry=https://npm.pkg.github.com
+```
+
+Then, install the package in your root MERN workspace:
 
 ```bash
-npm install --save-dev mern-qa
+npm install --save-dev @rohit-simbanic/mern-qa-automation
 ```
 
 ---

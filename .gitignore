@@ -16,6 +16,7 @@ mern-qa.json
 .env
 .env.local
 .env.test
+.npmrc
 
 # Agent & IDE Configurations
 .claude/

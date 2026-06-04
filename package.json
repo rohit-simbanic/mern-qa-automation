@@ -1,6 +1,6 @@
 {
-  "name": "mern-qa-automation",
-  "version": "1.0.0",
+  "name": "@rohit-simbanic/mern-qa-automation",
+  "version": "1.0.1",
   "description": "The intelligent, automated testing surface generator & local dashboard runner for MERN and React applications.",
   "type": "module",
   "main": "./src/analyzer/projectAnalyzer.js",
@@ -13,6 +13,13 @@
     "README.md",
     "LICENSE"
   ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rohit-simbanic/mern-qa-automation.git"
+  },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },

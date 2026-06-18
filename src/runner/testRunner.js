@@ -57,33 +57,61 @@ export async function runTests(rootDir, onlyType = null, socket = null) {
     });
   };
 
+  const getJestConfig = (dir) => {
+    for (const extension of ['cjs', 'js', 'ts']) {
+      const configName = `jest.config.${extension}`;
+      if (fs.existsSync(path.join(dir, configName))) {
+        return configName;
+      }
+    }
+    return `jest.config.${ext}`;
+  };
+
+  const getPlaywrightConfig = (dir) => {
+    for (const extension of ['config.cjs', 'config.js', 'config.ts']) {
+      const configName = `playwright.${extension}`;
+      if (fs.existsSync(path.join(dir, configName))) {
+        return configName;
+      }
+    }
+    return `playwright.config.${ext}`;
+  };
+
   try {
     let success = true;
 
     // 1. Run Unit Tests (Backend and Frontend)
     if (!onlyType || onlyType === 'unit') {
-      if (bePath && fs.existsSync(path.join(bePath, `jest.config.${ext}`))) {
-        const beUnitOk = await executeCommand('npx', ['jest', '--config', `jest.config.${ext}`, 'tests/unit'], bePath, 'Backend Unit Tests');
-        if (!beUnitOk) success = false;
+      if (bePath) {
+        const beJestConfig = getJestConfig(bePath);
+        if (fs.existsSync(path.join(bePath, beJestConfig))) {
+          const beUnitOk = await executeCommand('npx', ['jest', '--config', beJestConfig, 'tests/unit'], bePath, 'Backend Unit Tests');
+          if (!beUnitOk) success = false;
+        }
       }
-      if (fePath && fs.existsSync(path.join(fePath, `jest.config.${ext}`))) {
-        const feUnitOk = await executeCommand('npx', ['jest', '--config', `jest.config.${ext}`, 'tests/unit'], fePath, 'Frontend Unit Tests');
-        if (!feUnitOk) success = false;
+      if (fePath) {
+        const feJestConfig = getJestConfig(fePath);
+        if (fs.existsSync(path.join(fePath, feJestConfig))) {
+          const feUnitOk = await executeCommand('npx', ['jest', '--config', feJestConfig, 'tests/unit'], fePath, 'Frontend Unit Tests');
+          if (!feUnitOk) success = false;
+        }
       }
     }
 
     // 2. Run API Integration Tests
     if ((!onlyType || onlyType === 'api') && bePath) {
-      if (fs.existsSync(path.join(bePath, `jest.config.${ext}`))) {
-        const apiOk = await executeCommand('npx', ['jest', '--config', `jest.config.${ext}`, 'tests/integration'], bePath, 'Backend API Integration Tests');
+      const beJestConfig = getJestConfig(bePath);
+      if (fs.existsSync(path.join(bePath, beJestConfig))) {
+        const apiOk = await executeCommand('npx', ['jest', '--config', beJestConfig, 'tests/integration'], bePath, 'Backend API Integration Tests');
         if (!apiOk) success = false;
       }
     }
 
     // 3. Run E2E Tests
     if ((!onlyType || onlyType === 'e2e') && fePath) {
-      if (fs.existsSync(path.join(fePath, `playwright.config.${ext}`))) {
-        const e2eOk = await executeCommand('npx', ['playwright', 'test'], fePath, 'Frontend E2E Tests');
+      const fePlaywrightConfig = getPlaywrightConfig(fePath);
+      if (fs.existsSync(path.join(fePath, fePlaywrightConfig))) {
+        const e2eOk = await executeCommand('npx', ['playwright', 'test', '--config', fePlaywrightConfig], fePath, 'Frontend E2E Tests');
         if (!e2eOk) success = false;
       }
     }

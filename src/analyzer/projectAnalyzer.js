@@ -50,7 +50,8 @@ export async function runAnalysis(rootDir) {
     isTypeScript = true;
   }
 
-  // If we couldn't find one or the other, do sibling detection
+  // Sibling detection disabled to prevent scanning unrelated sibling folders outside the workspace
+  /*
   if (frontendPath && !backendPath) {
     // Try to find a sibling server folder
     const parentDir = path.dirname(frontendPath);
@@ -63,6 +64,7 @@ export async function runAnalysis(rootDir) {
       }
     }
   }
+  */
 
   console.log(chalk.green(`✓ Found Frontend: ${frontendPath ? chalk.bold(path.relative(rootDir, frontendPath)) : chalk.yellow('Not Found')}`));
   console.log(chalk.green(`✓ Found Backend: ${backendPath ? chalk.bold(path.relative(rootDir, backendPath)) : chalk.yellow('Not Found')}`));
@@ -174,7 +176,11 @@ export async function runAnalysis(rootDir) {
       // Detect React components
       // Very basic heuristic: capital letter start, jsx/tsx extension, or imports react/defines component
       const isCapitalized = /^[A-Z]/.test(fileName);
-      const isReactComponent = isCapitalized && (fileName.endsWith('.jsx') || fileName.endsWith('.tsx') || content.includes('export default') || content.includes('import React'));
+      const isReactComponent = isCapitalized && 
+        (fileName.endsWith('.jsx') || fileName.endsWith('.tsx') || content.includes('export default') || content.includes('import React')) &&
+        !fileName.includes('.stories.') && 
+        !fileName.includes('.test.') && 
+        !fileName.includes('.spec.');
       
       if (isReactComponent && !relPath.includes('node_modules')) {
         frontendStats.components.push({ name: fileName, path: relPath });
@@ -202,12 +208,12 @@ export async function runAnalysis(rootDir) {
       projectType: 'MERN',
       isTypeScript,
       frontend: {
-        path: frontendPath ? path.relative(rootDir, frontendPath) : null,
-        components: frontendStats.components.slice(0, 10), // cap for config
-        hooks: frontendStats.hooks.slice(0, 10)
+        path: frontendPath ? (path.relative(rootDir, frontendPath) || ".") : null,
+        components: frontendStats.components,
+        hooks: frontendStats.hooks
       },
       backend: {
-        path: backendPath ? path.relative(rootDir, backendPath) : null,
+        path: backendPath ? (path.relative(rootDir, backendPath) || ".") : null,
         endpoints: backendStats.endpoints,
         middlewares: backendStats.middlewares,
         schemas: backendStats.schemas,
